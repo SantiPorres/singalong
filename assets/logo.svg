@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- macOS-style squircle -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#gloss)"/>
+  <!-- subtitle strip, like the on-screen overlay -->
+  <rect x="196" y="214" width="632" height="200" rx="52" fill="#1E0B3A" fill-opacity="0.45"/>
+  <rect x="256" y="266" width="512" height="44" rx="22" fill="#FFFFFF"/>
+  <rect x="336" y="342" width="352" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.55"/>
+  <!-- beamed eighth notes -->
+  <g fill="#FFFFFF">
+    <ellipse cx="404" cy="752" rx="82" ry="62" transform="rotate(-22 404 752)"/>
+    <ellipse cx="652" cy="708" rx="82" ry="62" transform="rotate(-22 652 708)"/>
+    <rect x="444" y="540" width="36" height="200"/>
+    <rect x="692" y="500" width="36" height="196"/>
+    <polygon points="444,507 728,463 728,537 444,581"/>
+  </g>
+</svg>
