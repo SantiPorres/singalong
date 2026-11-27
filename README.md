@@ -24,8 +24,7 @@ Singalong is a small menu bar app. It watches the song playing in **YouTube Musi
 - **Accurate timing:** it reads the exact playback position, so seeking, pausing and skipping stay in sync.
 - **Free lyrics source:** it uses [LRCLIB](https://lrclib.net), which needs no account and no API key.
 - **Tiny and native:** Swift + AppKit/SwiftUI, with no dependencies and no Dock icon.
-
-> The app's UI is currently in Spanish.
+- **English and Spanish:** follows your macOS language, or pick one from the menu.
 
 ## Requirements
 
@@ -69,6 +68,7 @@ Play something on YouTube Music and the lyrics appear at the top of the screen. 
 | Text size | Small, medium, large or huge |
 | Show next line | Preview the upcoming line under the current one |
 | Search lyrics again | Retry the lyrics lookup for the current song |
+| Language | Automatic (follows macOS), English or Español |
 
 The overlay dims while playback is paused and hides after 20 seconds of pause, or when no YouTube Music tab is open.
 
@@ -97,7 +97,7 @@ Singalong only reads the YouTube Music tab. It sends the song's title, artist, a
 ## Troubleshooting
 
 - **Nothing shows up:** check that the music tab URL starts with `https://music.youtube.com` and that both permissions above are on. The menu bar item shows the current status.
-- **"Sin letra disponible" (no lyrics):** LRCLIB has no lyrics for that track. Live versions, remixes and very new songs are the usual cases. You can [contribute lyrics to LRCLIB](https://lrclib.net).
+- **"No lyrics available":** LRCLIB has no lyrics for that track. Live versions, remixes and very new songs are the usual cases. You can [contribute lyrics to LRCLIB](https://lrclib.net).
 - **The permission prompt shows up again after rebuilding:** ad-hoc signatures change on every build, so macOS treats each build as a new app. Re-allow it in Automation settings.
 - **`swift build` crashes or the SDK doesn't match the compiler:** use `./build.sh`. It picks a compatible SDK.
 
@@ -106,7 +106,7 @@ Singalong only reads the YouTube Music tab. It sends the song's title, artist, a
 - Safari and Arc support
 - Global hotkey to show or hide the overlay
 - Drag to reposition, and per-display placement
-- English UI and localization
+- More UI languages
 - Signed and notarized releases
 
 Contributions are welcome. Open an issue or a pull request.

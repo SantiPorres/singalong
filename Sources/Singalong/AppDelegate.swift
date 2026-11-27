@@ -93,10 +93,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         switch status {
         case .notAuthorized:
-            show(caption: "Permite a Singalong controlar Chrome: Ajustes del Sistema › Privacidad › Automatización")
+            show(caption: L10n.t("Allow Singalong to control Chrome: System Settings › Privacy & Security › Automation",
+                                "Permite a Singalong controlar Chrome: Ajustes del Sistema › Privacidad › Automatización"))
             return
         case .javascriptDisabled:
-            show(caption: "En Chrome activa: Ver › Desarrollador › Permitir JavaScript desde Apple Events")
+            show(caption: L10n.t("In Chrome, enable: View › Developer › Allow JavaScript from Apple Events",
+                                "En Chrome activa: Ver › Desarrollador › Permitir JavaScript desde Apple Events"))
             return
         case .chromeNotRunning, .noYouTubeMusicTab, .error:
             hidePanel(); return
@@ -112,7 +114,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         guard let lyrics, !lyrics.lines.isEmpty else {
             let name = "\(snap.track.title) — \(snap.track.artist)"
-            show(caption: lyricsLoading ? "Buscando letra… \(name)" : "Sin letra disponible · \(name)",
+            show(caption: lyricsLoading ? L10n.t("Looking for lyrics… \(name)", "Buscando letra… \(name)")
+                                         : L10n.t("No lyrics available · \(name)", "Sin letra disponible · \(name)"),
                  autoHideAfter: lyricsLoading ? nil : 6, position: pos)
             return
         }
@@ -140,7 +143,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         model.current = current
         model.next = next
-        model.caption = lyrics.approximate ? "≈ letra sin sincronizar" : ""
+        model.caption = lyrics.approximate ? L10n.t("≈ unsynced lyrics", "≈ letra sin sincronizar") : ""
         showPanel()
     }
 
@@ -171,17 +174,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         let info: String
         switch status {
-        case .chromeNotRunning: info = "Chrome no está abierto"
-        case .noYouTubeMusicTab: info = "No hay pestaña de YouTube Music"
-        case .notAuthorized: info = "Falta permiso de Automatización para Chrome"
-        case .javascriptDisabled: info = "Activa 'Permitir JavaScript desde Apple Events' en Chrome"
+        case .chromeNotRunning: info = L10n.t("Chrome is not open", "Chrome no está abierto")
+        case .noYouTubeMusicTab: info = L10n.t("No YouTube Music tab", "No hay pestaña de YouTube Music")
+        case .notAuthorized: info = L10n.t("Missing Automation permission for Chrome", "Falta permiso de Automatización para Chrome")
+        case .javascriptDisabled: info = L10n.t("Enable 'Allow JavaScript from Apple Events' in Chrome", "Activa 'Permitir JavaScript desde Apple Events' en Chrome")
         case .error(let m): info = "Error: \(m)"
         case .ok:
             if let t = snapshot?.track {
-                let state = lyricsLoading ? "buscando letra…" : (lyrics == nil ? "sin letra" : (lyrics!.approximate ? "letra aprox." : "letra sincronizada"))
+                let state = lyricsLoading ? L10n.t("looking for lyrics…", "buscando letra…")
+                    : lyrics == nil ? L10n.t("no lyrics", "sin letra")
+                    : lyrics!.approximate ? L10n.t("approx. lyrics", "letra aprox.")
+                    : L10n.t("synced lyrics", "letra sincronizada")
                 info = "\(snapshot!.paused ? "⏸" : "▶︎") \(t.title) — \(t.artist) (\(state))"
             } else {
-                info = "YouTube Music: nada reproduciéndose"
+                info = L10n.t("YouTube Music: nothing playing", "YouTube Music: nada reproduciéndose")
             }
         }
         let infoItem = NSMenuItem(title: info, action: nil, keyEquivalent: "")
@@ -189,35 +195,48 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(infoItem)
         menu.addItem(.separator())
 
-        menu.addItem(item(enabled ? "Ocultar subtítulos" : "Mostrar subtítulos", #selector(toggleEnabled), "l"))
+        menu.addItem(item(enabled ? L10n.t("Hide subtitles", "Ocultar subtítulos") : L10n.t("Show subtitles", "Mostrar subtítulos"), #selector(toggleEnabled), "l"))
         menu.addItem(.separator())
 
-        let offsetInfo = NSMenuItem(title: String(format: "Desfase de la letra: %+.1f s", offset), action: nil, keyEquivalent: "")
+        let offsetInfo = NSMenuItem(title: String(format: L10n.t("Lyrics offset: %+.1f s", "Desfase de la letra: %+.1f s"), offset), action: nil, keyEquivalent: "")
         offsetInfo.isEnabled = false
         menu.addItem(offsetInfo)
-        menu.addItem(item("Adelantar letra 0,5 s", #selector(offsetForward), "+"))
-        menu.addItem(item("Retrasar letra 0,5 s", #selector(offsetBack), "-"))
-        menu.addItem(item("Restablecer desfase", #selector(offsetReset), "0"))
+        menu.addItem(item(L10n.t("Show lyrics 0.5 s earlier", "Adelantar letra 0,5 s"), #selector(offsetForward), "+"))
+        menu.addItem(item(L10n.t("Show lyrics 0.5 s later", "Retrasar letra 0,5 s"), #selector(offsetBack), "-"))
+        menu.addItem(item(L10n.t("Reset offset", "Restablecer desfase"), #selector(offsetReset), "0"))
         menu.addItem(.separator())
 
         let sizeMenu = NSMenu()
-        for (name, size) in [("Pequeño", 22.0), ("Mediano", 30.0), ("Grande", 40.0), ("Enorme", 52.0)] {
+        for (name, size) in [(L10n.t("Small", "Pequeño"), 22.0), (L10n.t("Medium", "Mediano"), 30.0),
+                           (L10n.t("Large", "Grande"), 40.0), (L10n.t("Huge", "Enorme"), 52.0)] {
             let it = item(name, #selector(setSize(_:)), "")
             it.representedObject = size
             it.state = fontSize == size ? .on : .off
             sizeMenu.addItem(it)
         }
-        let sizeItem = NSMenuItem(title: "Tamaño de letra", action: nil, keyEquivalent: "")
+        let sizeItem = NSMenuItem(title: L10n.t("Text size", "Tamaño de letra"), action: nil, keyEquivalent: "")
         sizeItem.submenu = sizeMenu
         menu.addItem(sizeItem)
 
-        let nextItem = item("Mostrar siguiente línea", #selector(toggleNext), "")
+        let nextItem = item(L10n.t("Show next line", "Mostrar siguiente línea"), #selector(toggleNext), "")
         nextItem.state = showNext ? .on : .off
         menu.addItem(nextItem)
 
-        menu.addItem(item("Volver a buscar la letra", #selector(refetch), "r"))
+        menu.addItem(item(L10n.t("Search lyrics again", "Volver a buscar la letra"), #selector(refetch), "r"))
+        let langMenu = NSMenu()
+        for (lang, name) in [(AppLanguage.system, L10n.t("Automatic (system)", "Automático (sistema)")),
+                             (.en, "English"), (.es, "Español")] {
+            let it = item(name, #selector(setLanguage(_:)), "")
+            it.representedObject = lang.rawValue
+            it.state = L10n.language == lang ? .on : .off
+            langMenu.addItem(it)
+        }
+        let langItem = NSMenuItem(title: L10n.t("Language", "Idioma"), action: nil, keyEquivalent: "")
+        langItem.submenu = langMenu
+        menu.addItem(langItem)
+
         menu.addItem(.separator())
-        menu.addItem(item("Salir", #selector(quit), "q"))
+        menu.addItem(item(L10n.t("Quit Singalong", "Salir de Singalong"), #selector(quit), "q"))
     }
 
     private func item(_ title: String, _ action: Selector, _ key: String) -> NSMenuItem {
@@ -238,5 +257,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         panel.reposition(fontSize: size)
     }
     @objc private func refetch() { currentTrack = nil; poll() }
+    @objc private func setLanguage(_ sender: NSMenuItem) {
+        guard let raw = sender.representedObject as? String, let lang = AppLanguage(rawValue: raw) else { return }
+        L10n.language = lang
+    }
     @objc private func quit() { NSApp.terminate(nil) }
 }

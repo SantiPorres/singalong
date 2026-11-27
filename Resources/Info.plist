@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleLocalizations</key><array><string>en</string><string>es</string></array>
     <key>CFBundleName</key><string>Singalong</string>
     <key>CFBundleDisplayName</key><string>Singalong</string>
     <key>CFBundleExecutable</key><string>Singalong</string>
@@ -13,6 +15,6 @@
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>LSUIElement</key><true/>
     <key>NSAppleEventsUsageDescription</key>
-    <string>Singalong lee la canción que suena en YouTube Music (Chrome) para mostrar la letra sincronizada.</string>
+    <string>Singalong reads the song playing in YouTube Music (Chrome) to show its synced lyrics.</string>
 </dict>
 </plist>

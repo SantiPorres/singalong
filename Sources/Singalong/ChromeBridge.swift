@@ -64,13 +64,13 @@ final class ChromeBridge {
     func poll() -> (BridgeStatus, PlayerSnapshot?) {
         let running = NSRunningApplication.runningApplications(withBundleIdentifier: Self.chromeBundleID)
         guard !running.isEmpty else { return (.chromeNotRunning, nil) }
-        guard let script else { return (.error("No se pudo compilar el AppleScript"), nil) }
+        guard let script else { return (.error(L10n.t("Could not compile the AppleScript", "No se pudo compilar el AppleScript")), nil) }
 
         var errorInfo: NSDictionary?
         let result = script.executeAndReturnError(&errorInfo)
         if let errorInfo {
             let code = errorInfo[NSAppleScript.errorNumber] as? Int ?? 0
-            let message = errorInfo[NSAppleScript.errorMessage] as? String ?? "Error desconocido"
+            let message = errorInfo[NSAppleScript.errorMessage] as? String ?? L10n.t("Unknown error", "Error desconocido")
             if code == -1743 { return (.notAuthorized, nil) }
             if message.localizedCaseInsensitiveContains("JavaScript") { return (.javascriptDisabled, nil) }
             return (.error("\(code): \(message)"), nil)
